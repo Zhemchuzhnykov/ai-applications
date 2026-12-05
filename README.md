@@ -1,0 +1,75 @@
+# Project Definition
+This is a learning project for learning the usage of the LLM model with LangChain in the AI-powered application.
+
+The nature of the tasks that the app is performing is to generate football predictions.
+
+## Project Objectives
+1. To learn how to build AI-powered applications.
+2. To use AI models in scripts.
+3. To develop Python skills.
+4. To develop prompting technique skills.
+
+# Requirements
+
+## Software Requirements
+Python version 3.12
+pip version 25.0.1
+
+Please note that these versions of Python and pip are aligned with the dependancies in the requirements.txt. If you want to use newer versions, you need to update those packages as well.
+
+ibm-watsonx-ai: v1.0.8
+langchain=: v0.2.11
+langchain-ibm: v0.1.7
+langchain-core: v0.2.43
+
+## Access Requirements
+1. The URL to your instance of the model ibm_watsonx_ai.
+2. The API key to your instance of ibm_watsonx_ai.
+3. The ID of your project for calling the API of your instance of ibm_watsonx_ai.
+
+## Cloud Configuration
+In the IBM cloud cloud.ibm.com, you should:
+1. Create and activate your account. Make sure no pending status is displayed here: https://cloud.ibm.com/account/settings.
+2. Generate and enable an API Key: https://cloud.ibm.com/iam/apikeys.
+3. Create a resource group that you will be using to add your resources to: https://cloud.ibm.com/account/resource-groups.
+4. Initiate the instance of watsonx.ai Runtime that will be running your requests to the AI model: cloud.ibm.com/catalog or make sure it's already added and active: https://cloud.ibm.com/resources. Make sure watsonx.ai Runtime is created with the location that you use for this project.
+
+On the IBM Watsonx Platform dataplatform.cloud.ibm.com:
+1. Log in and activate a multi-factor authentication.
+2. Make sure your envrironment doesn't filter out the resources you need with the location filter. Look at service filters at this page: https://dataplatform.cloud.ibm.com/settings/profile.
+3. Create a project with the project ID you used in your code: https://dataplatform.cloud.ibm.com/projects
+4. When creating a project, select the storage that you have on the storage creation page. If you don't have any, add one and continue.
+5. Associate the watsonx.ai Runtime to your project as a resource: https://dataplatform.cloud.ibm.com/projects/project_ID_placeholder/manage/services
+
+### Important! You might not see some resources on different pages where you expect to see them. 
+Always keep in my mind that resources are filtered by a resource group and location. Please understand what resource group you are using and what location is assigned to your current environment. Always pay attention to the filters of the resource group and location.
+
+# Installation
+
+## Install
+1. Create a virtual environment:
+"python -m venv .venv" or "py -m venv .venv"
+2. Activate a virtual environment:
+- macOS/Linux: source .venv/bin/activate
+- Windows (PowerShell): .venv\Scripts\Activate.ps1
+- Windows (cmd): .venv\Scripts\activate.bat
+3. Install dependancies:
+pip install -r requirements.txt
+4. Install the loader for the file .env (where you are supposed to keep your project credentials): pip install python-dotenv
+
+## Useful Action Before Start
+Compare the interpreter you use (your script run by) with the one the terminal uses. They should point to the same path.
+
+In VS Code:
+
+Step 1. Find the Python that VS Code uses
+
+Press Ctrl+Shift+P, type Python: Select Interpreter, and press Enter.
+The list marks the current choice. Pick the one that says .venv. Its path ends in .venv\Scripts\python.exe.
+
+Step 2. Find the Python the terminal uses
+
+Close any open terminals, then open a new one (Terminal → New Terminal).
+Check that the prompt starts with (.venv). If it doesn't, run .venv\Scripts\Activate.ps1.
+Run:
+python -c "import sys; print(sys.executable)"
