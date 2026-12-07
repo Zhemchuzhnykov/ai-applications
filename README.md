@@ -85,3 +85,28 @@ Close any open terminals, then open a new one (Terminal → New Terminal).
 Check that the prompt starts with (.venv). If it doesn't, run .venv\Scripts\Activate.ps1.
 Run:
 python -c "import sys; print(sys.executable)"
+
+# Project structure
+```
+project/
+├── app.py                 # Entry point: runs the application
+├── prompts/               # Prompt files, one topic per file
+│   ├── basic_promts.txt   # Prompts separated by "---"
+│   ├── summaries.txt
+│   └── ...                # Add as many prompt files as you need
+├── utils/
+│   ├── __init__.py        # Marks utils/ as a package (see note below)
+│   └── prompt_utils.py    # Loads prompts, calls the AI model, prints responses
+├── .env                   # API keys and secrets (not committed)
+├── .env.example           # Template showing which variables .env needs
+├── .gitignore             # Files Git should ignore (.env, __pycache__/, venv/)
+├── requirements.txt       # Python dependencies
+└── README.md
+```
+
+> **Note:** `__init__.py` is an empty file. It's optional since Python 3.3,
+> but recommended. [Why `__init__.py` matters](https://medium.com/tricks-and-tooling-in-tech/why-init-py-matters-more-than-you-think-mastering-python-packages-for-scalable-ai-applications-ff0aef342701)
+
+# Conventions in This Project
+This project has conventions on which the code depends.
+1. The three dash sigh "---" separates promts if more than one prompt is in a txt file.
