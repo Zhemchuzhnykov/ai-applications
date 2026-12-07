@@ -1,7 +1,19 @@
 # Project Definition
 This is a learning project for learning the usage of the LLM model with LangChain in the AI-powered application.
 
-The nature of the tasks that the app is performing is to generate football predictions.
+The nature of the tasks that this app is performing is to generate football predictions, mostly long term predictions, for example: "How many Premier League titles will Arsenal win in the next 10 years, considering the following factors: their current financial situation, infrastructure, management and ownership quality?".
+
+## Inputs
+Example of a prompt:
+"What is the chance that Manchester United will be relegated in the next Premier League season?
+Classify the chance, using the following categories:
+Inevitable, highly likely, likely, possible, unlikely, highly unlikely, not possible.
+The example of an appropriate answer:
+It is unlikely to happen.
+The quality of the squad and financial resources doesn't make it look as a realistic scenario."
+
+## Outputs
+Please note that the quality of outputs is defined by the AI model you use in this code. The AI model that is used in this code base might be chosen for the reasons of affordability and not produce very good answers.
 
 ## Project Objectives
 1. To learn how to build AI-powered applications.

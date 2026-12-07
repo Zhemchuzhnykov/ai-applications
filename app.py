@@ -66,7 +66,15 @@ params = {
     "top_k": 1
 }
 
-prompt = "This season of Premier League will be won by "
+prompt = """
+    What is the chance that Manchester United will be relegated in the next Premier League season?
+    Classify the chance, using the following categories:
+    Inevitable, highly likely, likely, possible, unlikely, highly unlikely, not possible.
+
+    The example of an appropriate answer:
+    It is unlikely to happen.
+    The quality of the squad and financial resources doesn't make it look as a realistic scenario.
+"""
 
 # Getting a reponse from the model with the provided prompt and new parameters
 response = llm_model(prompt, params)
