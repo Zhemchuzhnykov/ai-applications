@@ -30,7 +30,6 @@ model_id = "ibm/granite-4-h-small"
 # The default model params
 # They will be overwritten permanenty
 # if you call the next instance of the model with different params
-
 default_params = {
     "max_new_tokens": 256,
     "min_new_tokens": 0,
@@ -59,8 +58,8 @@ granite_llm = WatsonxLLM(
 # Learn more about the LLM model parameters
 # print(GenParams().get_example_values())
 
-# Run some basic prompts from basic_prompts.txt
 if __name__ == "__main__":
+    # Run some basic prompts from basic_prompts.txt
     basic_params = {
         "max_new_tokens": 128,
         "min_new_tokens": 10,
@@ -69,4 +68,29 @@ if __name__ == "__main__":
         "top_k": 1,
     }
 
-    run_prompts(granite_llm, basic_params, "basic_prompts.txt")
+    # run_prompts(granite_llm, basic_params, "basic_prompts.txt")
+
+    # Run some zero-shot prompts with the model from zero_shot_prompts.txt
+    # Zero-shot prompts don't give examples to the model to follow for an output
+    # That is why it is important to provide clear instructions and sufficient context
+    # As the promts are of a very creative nature,
+
+    # the following params have been changed to adjust the creativity of the model:
+    # 1) max_new_tokens * 2 to increase the output max capacity twice
+    # 2) temperature from 0.5 to 1 for a more creative token sampling
+    # (Read: docs/model_params/temperature.md for understanding)
+    # 3) top_k increased to 50 to expand sampling of tokens
+    # (Read: docs/model_params/top_k.md for understanding)
+    # 4) top_p increased to 0.9 to expand sampling of tokens
+    # (Read: docs/model_params/top_p.md for understanding)
+
+    creative_params = {
+        "decoding_method": "sample",   # turns on temperature, top_k, top_p
+        "max_new_tokens": 256,
+        "min_new_tokens": 50,
+        "temperature": 1,
+        "top_p": 0.9,
+        "top_k": 50,
+    }
+
+    run_prompts(granite_llm, creative_params, "zero_shot_prompts.txt")
