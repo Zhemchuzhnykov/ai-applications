@@ -68,13 +68,14 @@ if __name__ == "__main__":
         "top_k": 1,
     }
 
-    # run_prompts(granite_llm, basic_params, "basic_prompts.txt")
+    run_prompts(granite_llm, basic_params, "basic_prompts.txt")
 
     # Run some zero-shot prompts with the model from zero_shot_prompts.txt
     # Zero-shot prompts don't give examples to the model to follow for an output
     # That is why it is important to provide clear instructions and sufficient context
-    # As the promts are of a very creative nature,
-
+    
+    # As zero-shot promts exercise less control over the prcision of the output,
+    # we can run the prompts of a very creative nature. To support the cretive output:
     # the following params have been changed to adjust the creativity of the model:
     # 1) max_new_tokens * 2 to increase the output max capacity twice
     # 2) temperature from 0.5 to 1 for a more creative token sampling
@@ -94,3 +95,19 @@ if __name__ == "__main__":
     }
 
     run_prompts(granite_llm, creative_params, "zero_shot_prompts.txt")
+
+    # Run some one-shot prompts with the model from one_shot_prompts.txt
+    # One-shot prompts provide the model with at lest one example or demonstration of the output
+    # It supports the model ability to generate a desired output along with the instructions and context
+
+    # The parameters are made less creative to support the increase of the precision of the output
+    moderatly_creative_params = {
+        "decoding_method": "sample",
+        "max_new_tokens": 512,
+        "min_new_tokens": 10,
+        "temperature": 0.8,
+        "top_p": 1,
+        "top_k": 10,
+    }
+
+    run_prompts(granite_llm, moderatly_creative_params, "one_shot_prompts.txt")

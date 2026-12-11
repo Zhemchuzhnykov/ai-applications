@@ -1,10 +1,7 @@
 # Top_p in sampling
 
 With the temperature, we define how "flattened" or "sharpened" the probability distribution is.
-While we can define the upper limit of the token to be sampled with Top K,
-we can also limit the number of tokens in a sample with **Top P**
-by setting up the distribution threshold for sampling, 
-given that the max threshold for the distribution is always 1.
+While we can define the max number of token to be sampled with Top K, we can also limit the number of tokens in a sample with **Top P** by setting up the distribution threshold for sampling, given that the max threshold for the distribution is always 1 or 100%.
 
 ## Example: `top_p: 0.5`
 

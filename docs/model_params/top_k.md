@@ -1,8 +1,7 @@
 # Top_k in sampling
 
 With the temperature, we define how "flattened" or "sharpened" the probability distribution is.
-The parameter **Top K** will define how many tokens with the highest probability
-will be "isolated" into a sample for the next token pick-up.
+The parameter **Top K** will define how many tokens with the highest probability will be "isolated" into a sample for the next token pick-up.
 
 The value of the parameter, for example, **5** in **top_k:5** will define that the model
 can sample up to 5 tokens.
