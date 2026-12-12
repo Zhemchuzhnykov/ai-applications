@@ -23,7 +23,7 @@ import os
 from dotenv import load_dotenv
 
 # The code utils to use in this code
-from utils.prompt_utils import run_prompts
+from utils.prompt_utils import run_prompts, ask_to_run
     
 model_id = "ibm/granite-4-h-small"
 
@@ -68,7 +68,8 @@ if __name__ == "__main__":
         "top_k": 1,
     }
 
-    run_prompts(granite_llm, basic_params, "basic_prompts.txt")
+    if ask_to_run("basic_prompts.txt"):
+        run_prompts(granite_llm, basic_params, "basic_prompts.txt")
 
     # Run some zero-shot prompts with the model from zero_shot_prompts.txt
     # Zero-shot prompts don't give examples to the model to follow for an output
@@ -94,10 +95,11 @@ if __name__ == "__main__":
         "top_k": 50,
     }
 
-    run_prompts(granite_llm, creative_params, "zero_shot_prompts.txt")
+    if ask_to_run("zero_shot_prompts.txt"):
+        run_prompts(granite_llm, creative_params, "zero_shot_prompts.txt")
 
     # Run some one-shot prompts with the model from one_shot_prompts.txt
-    # One-shot prompts provide the model with at lest one example or demonstration of the output
+    # One-shot prompts provide the model with at least one example or demonstration of the targeted output
     # It supports the model ability to generate a desired output along with the instructions and context
 
     # The parameters are made less creative to support the increase of the precision of the output
@@ -110,4 +112,42 @@ if __name__ == "__main__":
         "top_k": 10,
     }
 
-    run_prompts(granite_llm, moderatly_creative_params, "one_shot_prompts.txt")
+    if ask_to_run("one_shot_prompts.txt"):
+        run_prompts(granite_llm, moderatly_creative_params, "one_shot_prompts.txt")
+
+    # Run one few-shots prompt with the model from few_shot_prompt.txt
+    # Few-shot prompts provide the model with a few examples or demonstrations of the targeted output
+    # It enhances the model ability to generate a desired output along with the instructions and context
+
+    # The parameters are made least creative to pursue the max precision of the output
+    not_creative_params = {
+        "decoding_method": "sample",
+        "max_new_tokens": 256,
+        "min_new_tokens": 10,
+        "temperature": 0.1,
+        "top_p": 1,
+        "top_k": 1,
+    }
+
+    if ask_to_run("few_shot_prompt.txt"):
+        run_prompts(granite_llm, not_creative_params, "few_shot_prompt.txt")
+
+    # run a CoT (Chain-of-Thought) prompt with the model from CoT_prompt.txt
+    # A CoT either provides the model with the step-by-step instructions for resolving a prompt
+    # or with the request to break down the resolution of the prompt, 
+    # even if a specific step-by-step was not given
+
+    # The CoT prompting requests very precise and detailed output, that's why the model params are kept least creative
+    # but the max output tokens are increased significantly to give space for all the details
+    # the min token number for the output is also increased to force the model to a more detailed output 
+    not_creative_params_with_more_tokens = {
+        "decoding_method": "sample",
+        "max_new_tokens": 1024,
+        "min_new_tokens": 100,
+        "temperature": 0.1,
+        "top_p": 1,
+        "top_k": 1,
+    }
+
+    if ask_to_run("CoT_prompt.txt"):
+        run_prompts(granite_llm, not_creative_params_with_more_tokens, "CoT_prompt.txt")

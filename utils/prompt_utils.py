@@ -21,6 +21,32 @@ def load_prompts(filename="prompts.txt"):
     text = path.read_text(encoding="utf-8")
     return [p.strip() for p in text.split("\n---\n") if p.strip()]
 
+def ask_to_run(filename):
+    """Ask the developer in the terminal whether to run the prompts from a file.
+
+    The question is repeated until the answer is "y"/"yes" or "n"/"no"
+    (case-insensitive).
+
+    Args:
+        filename: The prompt file the question is about, as passed to
+            run_prompts.
+
+    Returns:
+        bool: True if the developer wants to run the prompts now, False otherwise.
+    """
+    question = (
+        f"Do you want to generate the model response for the prompts "
+        f"in the file '{filename}'? [y/n]: "
+    )
+    while True:
+        answer = input(question).strip().lower()
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            print(f"Skipping '{filename}'.\n")
+            return False
+        print("Please answer 'y' or 'n'.")
+
 def run_prompts(llm_model, params=None, filename="prompts.txt"):
     """Send each prompt from a file to the model and print the responses.
 
