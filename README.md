@@ -3,7 +3,7 @@ This is a learning project for learning the usage of the LLM model with LangChai
 
 The nature of the tasks that this app is performing is to generate football predictions, mostly long term predictions, for example: "How many Premier League titles will Arsenal win in the next 10 years, considering the following factors: their current financial situation, infrastructure, management and ownership quality?".
 
-## Inputs
+## Model Inputs
 Example of a prompt:
 "What is the chance that Manchester United will be relegated in the next Premier League season?
 Classify the chance, using the following categories:
@@ -12,7 +12,7 @@ The example of an appropriate answer:
 It is unlikely to happen.
 The quality of the squad and financial resources doesn't make it look as a realistic scenario."
 
-## Outputs
+## Model Outputs
 Please note that the quality of outputs is defined by the AI model you use in this code. The AI model that is used in this code base might be chosen for the reasons of affordability and not produce very good answers.
 
 ## Project Objectives
@@ -110,3 +110,10 @@ project/
 # Conventions in This Project
 This project has conventions on which the code depends.
 1. The three dash sigh "---" separates promts if more than one prompt is in a txt file.
+
+# Developer Interactions
+The main script has the control logic to ask a developer if he/she wants to initiate the model response for a certain prompt through the input mechanism. The developer is asked in the terminal to confirm the run of certain prompt execution. The developer has to provide one of the following inputs:
+- "y" or "yes" for launching the model
+- "n" or "not" for skipping the model call
+
+In this way, it is not necessary to constantly comment in and comment out the model calls when a developer is working on a particular prompting technique to avoid slow execution or flooding the terminal with outputs, not to mention the costs of excessive model compute.
