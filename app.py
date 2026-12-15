@@ -151,3 +151,23 @@ if __name__ == "__main__":
 
     if ask_to_run("CoT_prompt.txt"):
         run_prompts(granite_llm, not_creative_params_with_more_tokens, "CoT_prompt.txt")
+
+    # run a self-consistency prompt with the model from self_consistency_prompt.txt
+    # self-consustency is a technique to force model to generate an output, using
+    # different methods of coming to an output. In this way, the model has to "converge" 
+    # on the right answer, boosting the probability of the right answer
+
+    # A self-consistency approach target the max precision in the output, and the model
+    # uses a lot of tokens because it needs to use at least three ways of resolving 
+    # a prompt, that is the params are remained very "precise", but the tokens are increased
+    precise_params_with_even_more_tokens = {
+            "decoding_method": "sample",
+            "max_new_tokens": 2048,
+            "min_new_tokens": 100,
+            "temperature": 0.1,
+            "top_p": 1,
+            "top_k": 1,
+        }
+    
+    if ask_to_run("self_consistency_prompt.txt"):
+        run_prompts(granite_llm, precise_params_with_even_more_tokens, "self_consistency_prompt.txt")
