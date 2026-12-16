@@ -1,0 +1,6 @@
+What is the chance that Manchester United will be relegated in the next Premier League season?
+Classify the chance, using the following categories:
+Inevitable, highly likely, likely, possible, unlikely, highly unlikely, not possible.
+The example of an appropriate answer:
+It is unlikely to happen.
+The quality of the squad and financial resources doesn't make it look as a realistic scenario.

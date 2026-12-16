@@ -1,0 +1,20 @@
+Please classify Eredivisie according to its sporting strength.
+Please use the following classification categories:
+1. The best in the world.
+2. One of the best in the world.
+3. High level.
+4. Not bad.
+5. Mediocre.
+6. Weak.
+7. Amateur.
+---
+Please summarize the following paragraph:
+"PSG's transformation begun with Luis Enrique, whose approach places the team above individual reputations.
+
+Every player is expected to contribute in possession and without the ball, creating a side that moves as one unit.
+
+The coach's emphasis on responsibility has helped turn gifted attackers into willing defenders. That shared commitment gives Paris a balance that star power alone could never provide at every level."
+---
+Given the level of skills of Pablo Escobar in narco business,
+if his skills were converted into football skills,
+how good would he be in football?

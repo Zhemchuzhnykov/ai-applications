@@ -1,0 +1,11 @@
+Please tell me if I should accept the offer for a long-term job with the salary $5,000 
+and quit current my job  with the salary $7,000 if my current job ends in 3 months, 
+and the new job offer expires by that time, and there is no guarantee that I will find 
+another job in 3 months. Please break down the logic of your decision-making.
+---
+Please answer the following question for me: "Should I go and watch the movie Dune Part 3?".
+Please follow these steps to resolve this question for me:
+Firstly, decide if the movie is good by its own and whether it is recommended to watch at all.
+Secondly, check if the quality of the movie is sufficient to live up to my expectations.
+My expectations are extremely high. I expect to see a thrilling and very exciting movie.
+Thirdly, check if it's worthy using my budget for this movie. My budget is one movie per month.
