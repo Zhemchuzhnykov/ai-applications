@@ -1,6 +1,0 @@
-Please find the right answer to the following question, using three different 
-calculation logics: how many English Champions titles will Manchester United by win 
-by 2100 based on the statistics from the whole history of the English top league, 
-starting from 1888? Please ignore all other considerations. Build your predictions 
-exceptionally based on the data from the past. Please apply three different methods 
-in computing the number of the titles.
