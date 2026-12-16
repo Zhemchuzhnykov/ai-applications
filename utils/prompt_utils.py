@@ -3,13 +3,13 @@ from pathlib import Path
 def load_prompts(filename="prompts.txt"):
     """Load prompts from a text file.
 
-    The file is resolved relative to the prompts/ folder in the project
-    root (one level above utils/). Prompts in the file are separated by a line containing only
-    "---". Surrounding whitespace is stripped and empty prompts are skipped.
+    Prompts in the file are separated by a line containing only "---".
+    Surrounding whitespace is stripped and empty prompts are skipped.
 
     Args:
-        filename: Path to the prompt file, relative to the prompts/ folder.
-            Defaults to "prompts.txt".
+        filename: Path to the prompt file (str or pathlib.Path), for example
+            PROMPTS_DIR / "basic_prompts.txt". A relative path is resolved
+            against the current working directory. Defaults to "prompts.txt".
 
     Returns:
         list[str]: The prompts in the order they appear in the file.
@@ -17,8 +17,7 @@ def load_prompts(filename="prompts.txt"):
     Raises:
         FileNotFoundError: If the file does not exist.
     """
-    path = Path(__file__).parent.parent / "prompts" / filename
-    text = path.read_text(encoding="utf-8")
+    text = Path(filename).read_text(encoding="utf-8")
     return [p.strip() for p in text.split("\n---\n") if p.strip()]
 
 def ask_to_run(filename):
@@ -54,8 +53,8 @@ def run_prompts(llm_model, params=None, filename="prompts.txt"):
         llm_model: A LangChain WatsonxLLM instance.
         params: Generation parameters. They are merged into
             llm_model.params, overriding any keys that are already set.
-        filename: Path to the prompt file, relative to the prompts/ folder.
-            Defaults to "prompts.txt".
+        filename: Path to the prompt file (str or pathlib.Path), passed on
+            to load_prompts. Defaults to "prompts.txt".
 
     Returns:
         None. Each response is printed to the console under a numbered

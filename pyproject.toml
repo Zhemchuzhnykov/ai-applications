@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompting-lab"
+version = "0.1.0"
+description = "In-context learning and prompt templates lab with IBM watsonx.ai and LangChain"
+requires-python = ">=3.10"
+
+# Only the shared utils package is installed.
+# apps/, prompts/ and docs/ stay as plain project folders.
+[tool.setuptools]
+packages = ["utils"]

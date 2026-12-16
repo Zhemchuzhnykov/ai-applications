@@ -67,7 +67,12 @@ Always keep in my mind that resources are filtered by a resource group and locat
 - Windows (cmd): .venv\Scripts\activate.bat
 3. Install dependancies:
 pip install -r requirements.txt
-4. Install the loader for the file .env (where you are supposed to keep your project credentials): pip install python-dotenv
+4. Run pip install -e to create a finder program that will look for folders in the whole namespace of the project without resolving every path.
+
+### Finder/Resolver of Path
+From the step 4 of the installation, you get the finder of a path. You can see the mapping of a path and a file in the this file:
+venv\Lib\site-packages\__editable___prompting_lab_0_1_0_finder.py
+The mapping is in the variable "MAPPING". In order to add a new path that will be resolved across the whole project, you need to add a package to the file "pyproject.toml" to the list "packages", and run "pip install -e" again.
 
 ## Useful Action Before Start
 Compare the interpreter you use (your script run by) with the one the terminal uses. They should point to the same path.
