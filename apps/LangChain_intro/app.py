@@ -23,10 +23,59 @@ import os
 from dotenv import load_dotenv
 
 # The code utils to use in this code
-from utils.prompt_utils import run_prompts, ask_to_run
+from utils.prompt_utils import ask_to_run
+from utils.LangChain_untils import invoke_template_pipeline
 
 # The prompt files live in the prompts/ folder next to this script
 from pathlib import Path
-PROMPTS_DIR = Path(__file__).parent / "prompts"
+PROMPTS_DIR = Path(__file__).parent / "prompt_templates"
 
 model_id = "ibm/granite-4-h-small"
+# Set up credentials for WatsonxLLM
+load_dotenv()  # Load the variables from the .env file into the environment
+url = os.getenv("WATSONX_URL")
+api_key = os.getenv("WATSONX_APIKEY").strip()
+project_id = os.getenv("WATSONX_PROJECT_ID").strip()
+
+default_params = {
+    # so the creativity settings are counted
+    # Please read docs\model_params\decoding_method.md for understanding
+    GenParams.DECODING_METHOD: "sample",
+     # this controls the maximum number of tokens in the generated output
+    GenParams.MAX_NEW_TOKENS: 256,
+    # this controls the minimun number of tokens in the generated output
+    GenParams.MIN_NEW_TOKENS: 10,
+    # this randomness or creativity of the model's responses. 0.1 is very greedy
+    # Please read docs\model_params\temperature.md for understanding
+    GenParams.TEMPERATURE: 0.1,
+    # the amount of tokens for sampling to pick up the next token; 1 is very greedy
+    # Please read docs\model_params\top_k.md for understanding
+    GenParams.TOP_K: 1,
+    # the threshold of the probability disstribution to be used; 1 for 100%, meaning that all the probabilities count
+    # Please read docs\model_params\top_p.md for understanding
+    GenParams.TOP_P: 1
+}
+
+llm = WatsonxLLM(
+        model_id=model_id,
+        url=url,
+        apikey=api_key,
+        project_id=project_id,
+        params=default_params
+    )
+
+if (ask_to_run('basic_template.txt')):
+    # The basic template is about generating the joke, so the params are made more "creative
+    basic_template_params = {
+        # the joke is not good if too long :)
+        GenParams.MAX_NEW_TOKENS: 100,
+        # increased temperature for less greedy output, more creative
+        GenParams.TEMPERATURE: 0.5,
+        # increased randomness of the token pickup,
+        GenParams.TOP_K: 10,
+    }
+
+    # merging the new params into the old one, so only the affected ones are changed
+    llm.params = {**(llm.params or {}), **basic_template_params}
+
+    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'basic_template.txt', llm)

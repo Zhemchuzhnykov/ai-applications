@@ -1,15 +1,15 @@
 from pathlib import Path
 
-def load_prompts(filename="prompts.txt"):
+def load_prompts(filepath):
     """Load prompts from a text file.
 
     Prompts in the file are separated by a line containing only "---".
     Surrounding whitespace is stripped and empty prompts are skipped.
 
     Args:
-        filename: Path to the prompt file (str or pathlib.Path), for example
+        filepath: Path to the prompt file (str or pathlib.Path), for example
             PROMPTS_DIR / "basic_prompts.txt". A relative path is resolved
-            against the current working directory. Defaults to "prompts.txt".
+            against the current working directory.
 
     Returns:
         list[str]: The prompts in the order they appear in the file.
@@ -17,7 +17,7 @@ def load_prompts(filename="prompts.txt"):
     Raises:
         FileNotFoundError: If the file does not exist.
     """
-    text = Path(filename).read_text(encoding="utf-8")
+    text = Path(filepath).read_text(encoding="utf-8")
     return [p.strip() for p in text.split("\n---\n") if p.strip()]
 
 def ask_to_run(filename):
