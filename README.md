@@ -92,25 +92,40 @@ Run:
 python -c "import sys; print(sys.executable)"
 
 # Project structure
+The project is a collection of independent apps that share common code from `utils/`.
+Each app lives in its own folder under `apps/` together with the data it uses (e.g. its prompt files).
+More apps will be added over time.
+
 ```
 project/
-├── app.py                 # Entry point: runs the application
-├── prompts/               # Prompt files, one topic per file
-│   ├── basic_promts.txt   # Prompts separated by "---"
-│   ├── summaries.txt
-│   └── ...                # Add as many prompt files as you need
-├── utils/
-│   ├── __init__.py        # Marks utils/ as a package (see note below)
-│   └── prompt_utils.py    # Loads prompts, calls the AI model, prints responses
-├── .env                   # API keys and secrets (not committed)
-├── .env.example           # Template showing which variables .env needs
-├── .gitignore             # Files Git should ignore (.env, __pycache__/, venv/)
-├── requirements.txt       # Python dependencies
+├── apps/                          # One folder per app; more apps will be added
+│   ├── prompting_techniques/      # Prompting techniques: zero-shot, one-shot, few-shot, CoT, ...
+│   │   ├── app.py                 # Entry point of the app
+│   │   └── prompts/               # Prompt files used by this app, one technique per file
+│   │       ├── basic_prompts.txt  # Prompts separated by "---"
+│   │       ├── zero_shot_prompts.txt
+│   │       └── ...
+│   ├── LangChain_intro/           # Introduction to LangChain
+│   │   └── app.py                 # Entry point of the app
+│   └── .../                       # Future apps follow the same layout
+├── utils/                         # Shared code, importable from any app
+│   ├── __init__.py                # Marks utils/ as a package (see note below)
+│   └── prompt_utils.py            # Loads prompts, asks to run them, calls the model, prints responses
+├── docs/                          # Learning notes
+│   └── model_params/              # Explanations of model parameters (temperature, top_k, top_p)
+├── .env                           # API keys and secrets (not committed)
+├── .env.example                   # Template showing which variables .env needs
+├── .gitignore                     # Files Git should ignore (.env, .venv/, __pycache__/, *.egg-info/)
+├── pyproject.toml                 # Makes utils/ importable from any app (pip install -e .)
+├── requirements.txt               # Python dependencies
 └── README.md
 ```
 
 > **Note:** `__init__.py` is an empty file. It's optional since Python 3.3,
 > but recommended. [Why `__init__.py` matters](https://medium.com/tricks-and-tooling-in-tech/why-init-py-matters-more-than-you-think-mastering-python-packages-for-scalable-ai-applications-ff0aef342701)
+
+> **Note:** an app finds its own prompt files relative to its location with
+> `PROMPTS_DIR = Path(__file__).parent / "prompts"`, so it works from any working directory.
 
 # Conventions in This Project
 This project has conventions on which the code depends.
