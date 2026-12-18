@@ -16,6 +16,38 @@ def get_prompt_templates(prompt_path):
     
     return PromptTemplate.from_template(template)
 
+# The project root (the parent of utils/); relative .txt paths are resolved against it
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+def ask_template_value(variable, template):
+    """Ask the developer in the terminal for the value of one template variable.
+
+    The developer can either type the value itself, or the path to a .txt file
+    whose content becomes the value. A path ending in ".txt" is resolved
+    relative to the project root, e.g. "apps/LangChain_intro/inputs/content.txt".
+    If that file does not exist, the question is asked again.
+
+    Args:
+        variable: The name of the template variable, e.g. "content".
+        template: The template text, shown to the developer for context.
+
+    Returns:
+        str: The value typed in the terminal or the content of the .txt file.
+    """
+    question = (
+        f"Enter a value for '{variable}' for the template '{template}'\n"
+        f"(or a path to a .txt file relative to the project root): "
+    )
+    while True:
+        answer = input(question).strip()
+        if not answer.lower().endswith(".txt"):
+            return answer
+
+        file_path = PROJECT_ROOT / answer
+        if file_path.is_file():
+            return file_path.read_text(encoding="utf-8").strip()
+        print(f"File not found: {file_path}. Please try again.")
+
 def invoke_template_pipeline(prompt_path, llm):
     """Generates the instance of the class RunnableSequence - pipeline for the content generation
     Ask the developer in the terminal for a value of each template variable,
@@ -41,7 +73,7 @@ def invoke_template_pipeline(prompt_path, llm):
         )
 
     template_values = {
-        variable: input(f"Enter a value for '{variable}' fot the template '{prompt_template.template}': ").strip()
+        variable: ask_template_value(variable, prompt_template.template)
         for variable in prompt_template.input_variables
     }
 

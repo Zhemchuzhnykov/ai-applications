@@ -79,3 +79,19 @@ if (ask_to_run('basic_template.txt')):
     llm.params = {**(llm.params or {}), **basic_template_params}
 
     generated_content = invoke_template_pipeline(PROMPTS_DIR / 'basic_template.txt', llm)
+    print(generated_content)
+
+if (ask_to_run('text_summarization_template.txt')):
+    # The text summarization is about conciseness and precision,
+    # so the params are changed to generate more precise and concise output
+    summurization_template_params = {
+        # Let's make the most probable token a very probable pick
+        GenParams.TEMPERATURE: 0.1,
+        # only pickup the most probable token
+        GenParams.TOP_K: 1
+    }
+
+    llm.params = {**(llm.params or {}), **summurization_template_params}
+
+    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'text_summarization.txt', llm)
+    print(generated_content)
