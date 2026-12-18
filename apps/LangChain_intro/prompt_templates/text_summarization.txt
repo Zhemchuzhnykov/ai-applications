@@ -1,0 +1,1 @@
+Summarize the {content} in one sentence.
