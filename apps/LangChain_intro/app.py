@@ -95,3 +95,15 @@ if (ask_to_run('text_summarization_template.txt')):
 
     generated_content = invoke_template_pipeline(PROMPTS_DIR / 'text_summarization.txt', llm)
     print(generated_content)
+
+if (ask_to_run('question_template.txt')):
+    # To asnwer a question the model might need a lot of token, depending on how
+    # complex the question is, so let's increase the model max number of tokens
+    answer_question_params = {
+        GenParams.MAX_NEW_TOKENS: 500
+    }
+
+    llm.params = {**(llm.params or {}), **answer_question_params}
+
+    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'question_template.txt', llm)
+    print(generated_content)
