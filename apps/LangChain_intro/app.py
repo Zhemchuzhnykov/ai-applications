@@ -93,7 +93,7 @@ if (ask_to_run('text_summarization_template.txt')):
 
     llm.params = {**(llm.params or {}), **summurization_template_params}
 
-    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'text_summarization.txt', llm)
+    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'text_summarization_template.txt', llm)
     print(generated_content)
 
 if (ask_to_run('question_template.txt')):
@@ -106,4 +106,16 @@ if (ask_to_run('question_template.txt')):
     llm.params = {**(llm.params or {}), **answer_question_params}
 
     generated_content = invoke_template_pipeline(PROMPTS_DIR / 'question_template.txt', llm)
+    print(generated_content)
+
+if (ask_to_run('classification_template.txt')):
+    # To classify something into a certain category, we don't need many tokens, 
+    # but we will keep the max precision
+    classification_params = {
+        GenParams.MAX_NEW_TOKENS: 50
+    }
+
+    llm.params = {**(llm.params or {}), **classification_params}
+
+    generated_content = invoke_template_pipeline(PROMPTS_DIR / 'classification_template.txt', llm)
     print(generated_content)

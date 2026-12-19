@@ -1,0 +1,1 @@
+Please classify the planet {planet} into one of the following categories: {category}
